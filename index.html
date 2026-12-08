@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbearia Saturnino · Agende seu horário · Jardim Brasília, SP</title>
+<meta name="description" content="Barbearia Saturnino no Jardim Brasília (Zona Leste de SP). Corte, barba, luzes, nevou e mais. Agende online em menos de 1 minuto.">
+<meta property="og:title" content="Barbearia Saturnino · Agende seu horário">
+<meta property="og:description" content="Corte, barba e química no Jardim Brasília. Agende online em menos de 1 minuto.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel (código em pixel.js) -->
+<script src="pixel.js"></script>
+
+<style>
+  :root{
+    --bg:#0b0a08; --bg2:#13110e; --card:#191612; --card2:#211d17; --line:#2c2720;
+    --ink:#f5efe4; --muted:#9d9486; --gold:#cfa75a; --gold2:#ecc982; --red:#b3322b;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+  .serif{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0}
+  .muted{color:var(--muted)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 26px;border-radius:999px;font-weight:800;font-size:16px;border:0;cursor:pointer;transition:transform .15s ease,background .2s ease,box-shadow .2s ease;white-space:nowrap}
+  .btn:active{transform:scale(.97)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130c;box-shadow:0 10px 30px -8px rgba(207,167,90,.55)}
+  .btn-gold:hover{box-shadow:0 14px 38px -8px rgba(207,167,90,.75)}
+  .btn-line{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink)}
+  .btn-line:hover{border-color:var(--gold)}
+  .btn svg{width:18px;height:18px;flex-shrink:0}
+
+  .top{position:sticky;top:0;z-index:20;background:rgba(11,10,8,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:Anton,sans-serif;font-size:21px;letter-spacing:.06em;text-transform:uppercase}
+  .logo b{color:var(--gold);font-weight:400}
+  .pole{width:12px;height:30px;border-radius:6px;background:repeating-linear-gradient(135deg,var(--red) 0 6px,#f5efe4 6px 12px,#1f3f8a 12px 18px,#f5efe4 18px 24px);background-size:100% 34px;animation:pole 1.6s linear infinite;box-shadow:0 0 0 2px #2a251e}
+  @keyframes pole{to{background-position:0 34px}}
+  .top .btn{padding:10px 18px;font-size:14px}
+
+  .hero{position:relative;padding:70px 0 60px;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(207,167,90,.20),transparent 70%);pointer-events:none}
+  .hero:after{content:"S";position:absolute;right:-40px;bottom:-140px;font-family:Anton,sans-serif;font-size:560px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(207,167,90,.13);pointer-events:none}
+  .hero .grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:13px;font-weight:600;margin-bottom:22px}
+  .badge .stars{background:var(--gold);color:#17130c;border-radius:999px;padding:2px 8px;font-weight:800;font-size:12px}
+  .hero h1{font-size:clamp(58px,9vw,112px);margin:14px 0 22px}
+  .hero h1 .serif{color:var(--gold2);font-size:.78em;display:block;line-height:1.05}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:470px}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero .mini{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:13px;color:var(--muted)}
+  .hero .mini span{display:flex;align-items:center;gap:6px}
+  .hero .mini svg{width:16px;height:16px;color:var(--gold)}
+
+  .ticket{background:linear-gradient(160deg,#1d1914,#12100d);border:1px solid var(--line);border-radius:26px;padding:26px;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+  .ticket h3{font-family:Anton,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;letter-spacing:.02em}
+  .ticket .t-sub{font-size:13px;color:var(--muted);margin:4px 0 18px}
+  .t-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px dashed var(--line);cursor:pointer}
+  .t-row:hover .t-name{color:var(--gold2)}
+  .t-name{font-weight:700;transition:color .15s}
+  .t-time{font-size:12px;color:var(--muted)}
+  .t-price{font-family:Anton,sans-serif;font-size:22px;color:var(--gold2)}
+  .ticket .btn{width:100%;margin-top:18px}
+  .ticket .hot{position:absolute;top:-12px;right:22px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+
+  .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+  .marquee .track{display:flex;gap:44px;width:max-content;animation:slide 28s linear infinite}
+  .marquee span{font-family:Anton,sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.05em;color:#5c5446;display:flex;align-items:center;gap:44px}
+  .marquee span:after{content:"✦";color:var(--gold);font-size:14px}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section.block{padding:90px 0}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:38px;flex-wrap:wrap}
+  .head h2{font-size:clamp(42px,6vw,72px)}
+  .head p{max-width:380px;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+  .step .n{font-family:Anton,sans-serif;font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold);opacity:.7}
+  .step h4{font-size:19px;margin:14px 0 6px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;transition:all .15s}
+  .tab.on{background:var(--ink);color:#17130c;border-color:var(--ink)}
+  .svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .svc{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 18px 22px;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+  .svc:hover{border-color:var(--gold);background:var(--card2);transform:translateY(-2px)}
+  .svc .info{flex:1;min-width:0}
+  .svc .name{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .svc .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .svc .price{text-align:right;white-space:nowrap}
+  .svc .price small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .svc .price b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:var(--gold2)}
+  .svc .arrow{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#17130c;display:grid;place-items:center;flex-shrink:0;transition:transform .15s}
+  .svc:hover .arrow{transform:rotate(-35deg)}
+  .svc .arrow svg{width:18px;height:18px}
+  .tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(207,167,90,.14);color:var(--gold2);border-radius:6px;padding:3px 7px}
+  .svc[hidden]{display:none}
+
+  .perks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .perk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;text-align:left}
+  .perk .ic{width:44px;height:44px;border-radius:12px;background:rgba(207,167,90,.1);color:var(--gold2);display:grid;place-items:center;margin-bottom:14px}
+  .perk .ic svg{width:22px;height:22px}
+  .perk b{display:block;font-size:15px}
+  .perk span{font-size:13px;color:var(--muted)}
+
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .barber{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:18px;cursor:pointer;transition:border-color .15s}
+  .barber:hover{border-color:var(--gold)}
+  .mono{width:100%;aspect-ratio:4/3;border-radius:14px;background:radial-gradient(circle at 30% 20%,#2a241b,#110f0c 70%);display:grid;place-items:center;position:relative;overflow:hidden}
+  .mono:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(207,167,90,.05) 0 2px,transparent 2px 14px)}
+  .mono span{font-family:Anton,sans-serif;font-size:96px;color:var(--gold);position:relative;z-index:1;text-shadow:0 10px 40px rgba(207,167,90,.35)}
+  .barber .row{display:flex;align-items:center;justify-content:space-between}
+  .barber h4{font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;letter-spacing:.03em}
+  .barber small{color:var(--muted);font-size:13px}
+  .barber .go{font-size:13px;font-weight:700;color:var(--gold2)}
+
+  .local{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+  .kv{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .kv:last-of-type{border-bottom:0}
+  .kv .k{width:100px;flex-shrink:0;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+  .map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--card)}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+  .card .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .card .btns .btn{padding:13px 20px;font-size:14px}
+
+  .faq{max-width:760px}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700;font-size:17px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:26px;color:var(--gold);font-weight:400;transition:transform .2s}
+  details[open] summary:after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+  .final{padding:100px 0 140px;text-align:center;position:relative;overflow:hidden}
+  .final:before{content:"";position:absolute;left:50%;top:40%;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(207,167,90,.16),transparent);pointer-events:none}
+  .final h2{font-size:clamp(56px,10vw,128px);position:relative}
+  .final h2 .serif{color:var(--gold2);font-size:.6em;display:block}
+  .final p{color:var(--muted);margin:18px 0 30px;position:relative}
+  .final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 120px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(11,10,8,.98) 60%,rgba(11,10,8,0));}
+  .bar .btn{flex:1;padding:16px 12px}
+  .bar .wa{flex:0 0 56px;padding:0;height:56px;border-radius:50%;background:#1f8f4e;color:#fff}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marquee .track,.pole{animation:none}}
+
+  @media (max-width:900px){
+    .hero{padding:44px 0 40px}
+    .hero .grid{grid-template-columns:1fr;gap:36px}
+    .hero:after{font-size:380px;bottom:-80px;right:-60px}
+    .steps,.team{grid-template-columns:1fr}
+    .svcs{grid-template-columns:1fr}
+    .perks{grid-template-columns:repeat(2,1fr)}
+    .perks .perk:last-child{grid-column:span 2}
+    .local{grid-template-columns:1fr}
+    section.block{padding:64px 0}
+    .top .btn{display:none}
+    .bar{display:flex}
+    .hero .ctas .btn{flex:1}
+    .mono{aspect-ratio:16/9}
+    .mono span{font-size:72px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><i class="pole"></i>Barbearia <b>Saturnino</b></a>
+    <a class="btn btn-gold" href="#" data-agendar data-servico="Topo">Agendar agora</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="badge"><span class="stars">★ 5.0</span> Nota máxima no AppBarber</div>
+      <div class="eyebrow">Jardim Brasília · Zona Leste · SP</div>
+      <h1 class="display">Na régua,<span class="serif">sem esperar na fila.</span></h1>
+      <p class="lead">Corte, barba e química com hora marcada. Você escolhe o serviço, o barbeiro e o horário pelo celular, em menos de 1 minuto.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#" data-agendar data-servico="Hero">Agendar meu horário <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="#" data-whats><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg> Chamar no WhatsApp</a>
+      </div>
+      <div class="mini">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Confirmação na hora</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>PIX e cartão</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Estacionamento</span>
+      </div>
+    </div>
+
+    <div class="ticket rv">
+      <span class="hot">Mais pedidos</span>
+      <h3>Cardápio rápido</h3>
+      <div class="t-sub">Toque e agende direto</div>
+      <div class="t-row" data-agendar data-servico="Corte" data-valor="50"><div><div class="t-name">Corte</div><div class="t-time">30 min</div></div><div class="t-price">R$ 50</div></div>
+      <div class="t-row" data-agendar data-servico="Corte + Barba" data-valor="85"><div><div class="t-name">Corte + Barba</div><div class="t-time">50 min</div></div><div class="t-price">R$ 85</div></div>
+      <div class="t-row" data-agendar data-servico="Barba" data-valor="40"><div><div class="t-name">Barba</div><div class="t-time">30 min</div></div><div class="t-price">R$ 40</div></div>
+      <div class="t-row" data-agendar data-servico="Nevou" data-valor="170"><div><div class="t-name">Nevou</div><div class="t-time">a partir de · 30 min</div></div><div class="t-price">R$ 170</div></div>
+      <a class="btn btn-gold" href="#" data-agendar data-servico="Cardapio">Ver horários livres</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Corte</span><span>Barba</span><span>Nevou</span><span>Luzes</span><span>Progressiva</span><span>Pézinho</span><span>Sobrancelha</span><span>Botox</span><span>Penteado blindado</span>
+    <span>Corte</span><span>Barba</span><span>Nevou</span><span>Luzes</span><span>Progressiva</span><span>Pézinho</span><span>Sobrancelha</span><span>Botox</span><span>Penteado blindado</span>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Como funciona</div><h2 class="display">3 toques e<br>tá marcado</h2></div>
+      <p>Sem ligar, sem esperar resposta. O app mostra só os horários que estão livres de verdade.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h4>Escolhe o serviço</h4><p>Corte, barba, combo ou química. Preço e tempo aparecem antes.</p></div>
+      <div class="step rv"><div class="n">02</div><h4>Escolhe barbeiro e horário</h4><p>Veja a agenda de cada barbeiro e pegue o horário que encaixa no seu dia.</p></div>
+      <div class="step rv"><div class="n">03</div><h4>Pronto, é só chegar</h4><p>Confirmação na hora e lembrete antes do horário. Paga na barbearia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="servicos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Serviços e preços</div><h2 class="display">Escolha o seu</h2></div>
+      <p>Toque em qualquer serviço para ir direto pra agenda.</p>
+    </div>
+    <div class="tabs rv" role="tablist">
+      <button class="tab on" data-f="todos">Todos</button>
+      <button class="tab" data-f="cabelo">Cabelo</button>
+      <button class="tab" data-f="barba">Barba</button>
+      <button class="tab" data-f="combo">Combos</button>
+      <button class="tab" data-f="quimica">Química</button>
+    </div>
+    <div class="svcs">
+      <a class="svc rv" data-c="cabelo" href="#" data-agendar data-servico="Corte" data-valor="50"><div class="info"><div class="name">Corte</div><div class="meta">30 min</div></div><div class="price"><b>R$ 50</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="combo" href="#" data-agendar data-servico="Corte + Barba" data-valor="85"><div class="info"><div class="name">Corte + Barba <span class="tag">Mais pedido</span></div><div class="meta">50 min</div></div><div class="price"><b>R$ 85</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="barba" href="#" data-agendar data-servico="Barba" data-valor="40"><div class="info"><div class="name">Barba</div><div class="meta">30 min</div></div><div class="price"><b>R$ 40</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="combo" href="#" data-agendar data-servico="Corte + Sobrancelha" data-valor="60"><div class="info"><div class="name">Corte + Sobrancelha</div><div class="meta">30 min</div></div><div class="price"><b>R$ 60</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="combo" href="#" data-agendar data-servico="Barba + Pézinho" data-valor="55"><div class="info"><div class="name">Barba + Pézinho</div><div class="meta">30 min</div></div><div class="price"><b>R$ 55</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="combo quimica" href="#" data-agendar data-servico="Corte + Luzes" data-valor="125"><div class="info"><div class="name">Corte + Luzes</div><div class="meta">40 min</div></div><div class="price"><b>R$ 125</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="quimica" href="#" data-agendar data-servico="Nevou" data-valor="170"><div class="info"><div class="name">Nevou <span class="tag">Tendência</span></div><div class="meta">30 min</div></div><div class="price"><small>a partir de</small><b>R$ 170</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="quimica" href="#" data-agendar data-servico="Luzes" data-valor="80"><div class="info"><div class="name">Luzes</div><div class="meta">30 min</div></div><div class="price"><b>R$ 80</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="quimica" href="#" data-agendar data-servico="Progressiva" data-valor="80"><div class="info"><div class="name">Progressiva</div><div class="meta">30 min</div></div><div class="price"><b>R$ 80</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="quimica" href="#" data-agendar data-servico="Botox" data-valor="80"><div class="info"><div class="name">Botox</div><div class="meta">30 min</div></div><div class="price"><small>a partir de</small><b>R$ 80</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="quimica" href="#" data-agendar data-servico="Alisante" data-valor="50"><div class="info"><div class="name">Alisante</div><div class="meta">20 min</div></div><div class="price"><b>R$ 50</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="barba" href="#" data-agendar data-servico="Pintura de barba" data-valor="35"><div class="info"><div class="name">Pintura de barba</div><div class="meta">20 min</div></div><div class="price"><b>R$ 35</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="cabelo" href="#" data-agendar data-servico="Penteado blindado" data-valor="25"><div class="info"><div class="name">Penteado blindado</div><div class="meta">20 min</div></div><div class="price"><b>R$ 25</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="cabelo" href="#" data-agendar data-servico="Pézinho" data-valor="15"><div class="info"><div class="name">Pézinho</div><div class="meta">10 min</div></div><div class="price"><b>R$ 15</b></div><div class="arrow"></div></a>
+      <a class="svc rv" data-c="cabelo" href="#" data-agendar data-servico="Sobrancelha" data-valor="15"><div class="info"><div class="name">Sobrancelha</div><div class="meta">10 min</div></div><div class="price"><b>R$ 15</b></div><div class="arrow"></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Por que a Saturnino</div><h2 class="display">Feita pra você<br>voltar</h2></div>
+    </div>
+    <div class="perks">
+      <div class="perk rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div><b>Wi-fi</b><span>enquanto espera</span></div>
+      <div class="perk rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><b>Estacionamento</b><span>sem dor de cabeça</span></div>
+      <div class="perk rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 5M12 10H8"/><path d="M8.5 12.5a5 5 0 1 0 6.3 6.3"/></svg></div><b>Acessibilidade</b><span>espaço acessível</span></div>
+      <div class="perk rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div><b>Atende crianças</b><span>traz a molecada</span></div>
+      <div class="perk rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div><b>PIX e cartão</b><span>crédito, débito e dinheiro</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Equipe</div><h2 class="display">Escolha seu<br>barbeiro</h2></div>
+      <p>Cada um com sua agenda no app. Já tem o seu preferido? É só escolher na hora de marcar.</p>
+    </div>
+    <div class="team">
+      <a class="barber rv" href="#" data-agendar data-servico="Barbeiro Saturnino"><div class="mono"><span>S</span></div><div class="row"><div><h4>Saturnino</h4><small>Barbeiro</small></div><span class="go">Ver agenda →</span></div></a>
+      <a class="barber rv" href="#" data-agendar data-servico="Barbeiro Christyan"><div class="mono"><span>C</span></div><div class="row"><div><h4>Christyan</h4><small>Barbeiro</small></div><span class="go">Ver agenda →</span></div></a>
+      <a class="barber rv" href="#" data-agendar data-servico="Barbeiro Hecktor"><div class="mono"><span>H</span></div><div class="row"><div><h4>Hecktor</h4><small>Barbeiro</small></div><span class="go">Ver agenda →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Onde fica</div><h2 class="display">Jardim Brasília</h2></div>
+    </div>
+    <div class="local">
+      <div class="card rv">
+        <div class="kv"><div class="k">Endereço</div><div>Rua Ituá Preto, 242<br>Jardim Brasília · Zona Leste<br>São Paulo/SP · 03584-050</div></div>
+        <div class="kv"><div class="k">Pagamento</div><div>PIX, dinheiro, crédito e débito</div></div>
+        <div class="kv"><div class="k">Contato</div><div>(11) 97519-0449</div></div>
+        <div class="btns">
+          <a class="btn btn-gold" href="#" data-agendar data-servico="Local">Agendar</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Itu%C3%A1+Preto+242+Jardim+Bras%C3%ADlia+S%C3%A3o+Paulo+SP" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+      <div class="map rv"><iframe loading="lazy" title="Mapa da Barbearia Saturnino" src="https://maps.google.com/maps?q=Rua%20Itu%C3%A1%20Preto%20242%2C%20Jardim%20Bras%C3%ADlia%2C%20S%C3%A3o%20Paulo%20SP&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><div class="eyebrow">Dúvidas</div><h2 class="display">Perguntas<br>rápidas</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Como faço pra agendar?</summary><p>Toque em qualquer botão "Agendar" desta página. Você vai pra agenda online da Saturnino, escolhe serviço, barbeiro e horário e recebe a confirmação na hora.</p></details>
+      <details><summary>Preciso baixar algum aplicativo?</summary><p>Não precisa. Dá pra agendar direto pelo navegador. Se preferir, também tem o app AppBarber na App Store e no Google Play.</p></details>
+      <details><summary>Quais formas de pagamento vocês aceitam?</summary><p>PIX, dinheiro, cartão de crédito e de débito.</p></details>
+      <details><summary>Vocês cortam cabelo de criança?</summary><p>Sim, a Saturnino atende crianças. É só agendar normalmente.</p></details>
+      <details><summary>Prefiro falar com alguém. Tem WhatsApp?</summary><p>Tem sim: (11) 97519-0449. Toque no botão verde aqui embaixo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="display rv"><span class="serif">bora ficar</span>na régua?</h2>
+    <p class="rv">Os horários abertos estão no app agora. Garante o seu.</p>
+    <div class="ctas rv">
+      <a class="btn btn-gold" href="#" data-agendar data-servico="Final">Agendar meu horário</a>
+      <a class="btn btn-line" href="#" data-whats>Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Barbearia Saturnino · Rua Ituá Preto, 242 · Jardim Brasília, São Paulo/SP</span>
+    <span>Agendamento online via AppBarber</span>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-gold" href="#" data-agendar data-servico="Barra fixa">Agendar agora</a>
+  <a class="btn wa" href="#" data-whats aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg></a>
+</div>
+
+<script>
+(function(){
+  var BOOK = 'https://sites.appbarber.com.br/barbeariasaturn-awmc';
+  var WHATS = 'https://wa.me/5511975190449?text=' + encodeURIComponent('Olá! Vi o site e quero agendar um horário na Saturnino.');
+
+  // repassa as UTMs da página para o link do AppBarber
+  var q = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) out.set(k,q.get(k)); });
+  if(!out.get('utm_source')) out.set('utm_source','meta');
+  if(!out.get('utm_medium')) out.set('utm_medium','paid');
+  if(!out.get('utm_campaign')) out.set('utm_campaign','agendamento');
+  var BOOK_URL = BOOK + '?' + out.toString();
+
+  function go(url){ setTimeout(function(){ location.href = url; }, 350); } // tempo pro pixel enviar o evento
+
+  document.querySelectorAll('[data-agendar]').forEach(function(el){
+    if(el.tagName === 'A') el.setAttribute('href', BOOK_URL);
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      var p = { content_name: el.getAttribute('data-servico') || 'Geral', currency: 'BRL' };
+      var v = el.getAttribute('data-valor'); if(v) p.value = Number(v);
+      if(window.fbq) fbq('track','Schedule', p);
+      go(BOOK_URL);
+    });
+  });
+
+  document.querySelectorAll('[data-whats]').forEach(function(el){
+    el.setAttribute('href', WHATS);
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      if(window.fbq) fbq('track','Contact', { content_name: 'WhatsApp' });
+      go(WHATS);
+    });
+  });
+
+  var AR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  document.querySelectorAll('.arrow').forEach(function(a){ a.innerHTML = AR; });
+
+  // filtro de serviços
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      var f = t.getAttribute('data-f');
+      document.querySelectorAll('.svc').forEach(function(s){
+        s.hidden = !(f === 'todos' || (s.getAttribute('data-c') || '').split(' ').indexOf(f) > -1);
+        if(!s.hidden) s.classList.add('in');
+      });
+    });
+  });
+
+  // animação de entrada
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
